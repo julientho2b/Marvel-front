@@ -1,0 +1,13 @@
+input {
+  border: none;
+  outline: none;
+  border-radius: 50px 20px 50px 20px;
+  width: 40%;
+  padding-left: 25px;
+  font-size: 25px;
+}
+
+input::placeholder {
+  color: lightgrey;
+  font-style: italic;
+}

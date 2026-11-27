@@ -1,0 +1,54 @@
+.comics-img {
+  height: 320px;
+  border-radius: 20px 20px 0 0;
+}
+
+.comics {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  width: calc((100% - 60px) / 5);
+  color: white;
+  background-color: #1b1b23;
+  border: 1px solid #292933;
+  border-radius: 20px 20px 8px 8px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.comics .description {
+  color: #b8b8c2;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 0 12px 12px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: none;
+  font-family: "Roboto", sans-serif;
+}
+
+.comics .description {
+  padding: 0 14px 14px;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: none;
+}
+
+.comics .description::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.comics-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 20px 15px;
+  position: relative;
+}
+
+.comics:hover {
+  border: 1px solid #e62429;
+  box-shadow: 0 4px 15px rgba(230, 36, 41, 0.18);
+  transform: translateY(-3px);
+}
