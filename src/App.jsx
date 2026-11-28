@@ -6,10 +6,11 @@ import Characters from "./pages/Characters/Characters";
 import Comics from "./pages/Comics/Comics";
 import ComicsByCharacters from "./pages/ComicsByCharacters/ComicsByCharacters";
 import Favorites from "./pages/Favorites/Favorites";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import Login from "./pages/Login/LogIn";
 import Signup from "./pages/SignUp/SignUp";
+import axios from "axios";
 
 function App() {
   const [findCharacters, setFindCharacters] = useState("");
@@ -17,6 +18,36 @@ function App() {
   const [favoriteCharacter, setFavoriteCharacter] = useState([]);
   const [favoriteComics, setFavoriteComics] = useState([]);
   const [login, setLogin] = useState(Cookies.get("token") ? true : false);
+  const [showMessage, setShowMessage] = useState(false);
+
+  useEffect(() => {
+    if (!login) {
+      setFavoriteCharacter([]);
+      setFavoriteComics([]);
+      return;
+    }
+
+    const fetchFavorites = async () => {
+      try {
+        const token = Cookies.get("token");
+        if (!token) return;
+
+        const response = await axios.get(
+          "http://localhost:3000/user/favorites",
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        );
+
+        setFavoriteCharacter(response.data.favoriteCharacters);
+        setFavoriteComics(response.data.favoriteComics);
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    fetchFavorites();
+  }, [login]);
 
   return (
     <Router>
@@ -37,6 +68,8 @@ function App() {
               findCharacters={findCharacters}
               favoriteCharacter={favoriteCharacter}
               setFavoriteCharacter={setFavoriteCharacter}
+              showMessage={showMessage}
+              setShowMessage={setShowMessage}
             />
           }
         />
@@ -47,6 +80,8 @@ function App() {
               findComics={findComics}
               favoriteComics={favoriteComics}
               setFavoriteComics={setFavoriteComics}
+              showMessage={showMessage}
+              setShowMessage={setShowMessage}
             />
           }
         />

@@ -1,5 +1,8 @@
 import "../Favorites/favorites.css";
 import { FaHeart } from "react-icons/fa";
+import axios from "axios";
+import Cookies from "js-cookie";
+import { useState, useEffect } from "react";
 
 const Favorites = ({
   favoriteCharacter,
@@ -7,16 +10,77 @@ const Favorites = ({
   favoriteComics,
   setFavoriteComics,
 }) => {
+  const [characters, setCharacters] = useState([]);
+  const [comics, setComics] = useState([]);
+
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:3000/user/favorites",
+          {
+            headers: { Authorization: `Bearer ${Cookies.get("token")}` },
+          },
+        );
+
+        const { favoriteCharacters, favoriteComics } = response.data;
+
+        const charactersResponses = await Promise.all(
+          favoriteCharacters.map((id) =>
+            axios.get(`http://localhost:3000/character/${id}`),
+          ),
+        );
+        const comicsResponses = await Promise.all(
+          favoriteComics.map((id) =>
+            axios.get(`http://localhost:3000/comic/${id}`),
+          ),
+        );
+
+        setCharacters(charactersResponses.map((res) => res.data));
+        setComics(comicsResponses.map((res) => res.data));
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    fetchFavorites();
+  }, [favoriteCharacter, favoriteComics]);
+
+  const removeCharacter = async (id) => {
+    try {
+      await axios.delete(
+        `http://localhost:3000/user/favorites/character/${id}`,
+        {
+          headers: { Authorization: `Bearer ${Cookies.get("token")}` },
+        },
+      );
+      setFavoriteCharacter(favoriteCharacter.filter((fav) => fav !== id));
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const removeComic = async (id) => {
+    try {
+      await axios.delete(`http://localhost:3000/user/favorites/comic/${id}`, {
+        headers: { Authorization: `Bearer ${Cookies.get("token")}` },
+      });
+      setFavoriteComics(favoriteComics.filter((fav) => fav !== id));
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   return (
     <main>
       <section className="wrapper">
         <h1>Favorites</h1>
 
-        {favoriteCharacter.length > 0 && (
+        {characters.length > 0 && (
           <div className="favorites-display">
             <h2 className="fav-title">Characters</h2>
             <div className="favorites">
-              {favoriteCharacter.map((element) => {
+              {characters.map((element) => {
                 return (
                   <article key={element._id} className="favorites-characters">
                     <img
@@ -28,12 +92,7 @@ const Favorites = ({
                       <FaHeart
                         className="empty"
                         onClick={() => {
-                          const copy = [...favoriteCharacter];
-
-                          const newTab = copy.filter(
-                            (fav) => fav._id !== element._id,
-                          );
-                          setFavoriteCharacter(newTab);
+                          removeCharacter(element._id);
                         }}
                       />
                     </div>
@@ -44,11 +103,11 @@ const Favorites = ({
             </div>
           </div>
         )}
-        {favoriteComics.length > 0 && (
+        {comics.length > 0 && (
           <div className="favorites-display">
             <h2 className="fav-title">Comics</h2>
             <div className="favorites">
-              {favoriteComics.map((element) => {
+              {comics.map((element) => {
                 return (
                   <article key={element._id} className="favorites-comics">
                     <img
@@ -60,12 +119,7 @@ const Favorites = ({
                       <FaHeart
                         className="empty"
                         onClick={() => {
-                          const copy = [...favoriteComics];
-
-                          const newTab = copy.filter(
-                            (fav) => fav._id !== element._id,
-                          );
-                          setFavoriteComics(newTab);
+                          removeComic(element._id);
                         }}
                       />
                     </div>

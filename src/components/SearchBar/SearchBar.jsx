@@ -12,6 +12,7 @@ const SearchBar = ({
   return location.pathname === "/characters" ? (
     <input
       type="text"
+      id="searchbar"
       placeholder="Search your character"
       value={findCharacters}
       onChange={(element) => {
@@ -21,13 +22,16 @@ const SearchBar = ({
   ) : location.pathname === "/comics" ? (
     <input
       type="text"
+      id="searchbar"
       placeholder="Search your comic"
       value={findComics}
       onChange={(element) => {
         setFindComics(element.target.value);
       }}
     />
-  ) : null;
+  ) : (
+    <div className="black"></div>
+  );
 };
 
 export default SearchBar;

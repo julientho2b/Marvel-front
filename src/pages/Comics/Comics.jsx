@@ -5,8 +5,15 @@ import Pagination from "../../components/Pagination/Pagination";
 import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import Loader from "../../components/Loader/Loader";
+import Cookies from "js-cookie";
 
-const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
+const Comics = ({
+  findComics,
+  favoriteComics,
+  setFavoriteComics,
+  showMessage,
+  setShowMessage,
+}) => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [comicsPage, setComicsPage] = useState(1);
@@ -27,17 +34,55 @@ const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
     fetchData();
   }, [comicsPage, findComics]);
 
+  const addFavorite = async (element) => {
+    if (!Cookies.get("token")) {
+      setShowMessage(true);
+      setTimeout(() => setShowMessage(false), 3000);
+      return;
+    }
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/user/favorites/comic",
+        { _id: element._id },
+        {
+          headers: {
+            Authorization: `Bearer ${Cookies.get("token")}`,
+          },
+        },
+      );
+
+      setFavoriteComics(response.data);
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  };
+
+  const removeFavorite = async (element) => {
+    try {
+      const response = await axios.delete(
+        `http://localhost:3000/user/favorites/comic/${element._id}`,
+        { headers: { Authorization: `Bearer ${Cookies.get("token")}` } },
+      );
+      setFavoriteComics(response.data);
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  };
+
   return isLoading ? (
     <Loader />
   ) : (
     <main>
+      {showMessage && (
+        <div className="login-message">
+          You must be logged in to add favorites
+        </div>
+      )}
       <section className="wrapper">
         <h1>Comics List</h1>
         <div className="comics-container">
           {data.results.map((element) => {
-            const isLiked = favoriteComics.find(
-              (fav) => fav._id === element._id,
-            );
+            const isLiked = favoriteComics.includes(element._id);
             return (
               <article className="comics" key={element._id}>
                 <img
@@ -56,28 +101,14 @@ const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
                     <FaHeart
                       className="full"
                       onClick={() => {
-                        const copy = [...favoriteComics];
-
-                        const newTab = copy.filter(
-                          (fav) => fav._id !== element._id,
-                        );
-
-                        setFavoriteComics(newTab);
+                        removeFavorite(element);
                       }}
                     />
                   ) : (
                     <FaRegHeart
                       className="empty"
                       onClick={() => {
-                        const copy = [...favoriteComics];
-
-                        if (
-                          copy.find((fav) => fav._id === element._id) ===
-                          undefined
-                        ) {
-                          copy.push(element);
-                        }
-                        setFavoriteComics(copy);
+                        addFavorite(element);
                       }}
                     />
                   )}

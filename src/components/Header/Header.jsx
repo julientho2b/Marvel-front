@@ -3,6 +3,7 @@ import logo from "../../assets/marvel.svg";
 import "../Header/header.css";
 import SearchBar from "../SearchBar/SearchBar";
 import Cookies from "js-cookie";
+import { useNavigate } from "react-router-dom";
 
 const Header = ({
   findComics,
@@ -12,26 +13,45 @@ const Header = ({
   login,
   setLogin,
 }) => {
+  const navigate = useNavigate();
+
   return (
     <header>
       <img src={logo} alt="logo" />
-      <SearchBar
-        findComics={findComics}
-        findCharacters={findCharacters}
-        setFindComics={setFindComics}
-        setFindCharacters={setFindCharacters}
-      />
+      <div className="header-container">
+        <SearchBar
+          findComics={findComics}
+          findCharacters={findCharacters}
+          setFindComics={setFindComics}
+          setFindCharacters={setFindCharacters}
+        />
 
+        <nav>
+          <ul>
+            <li>
+              <Link to="/characters">Characters</Link>
+            </li>
+            <li>
+              <Link to="/comics">Comics</Link>
+            </li>
+            <li>
+              <Link to="/favorites">Favorites</Link>
+            </li>
+          </ul>
+        </nav>
+      </div>
       <div className="login-signup">
         {login ? (
           <button
+            type="button"
             className="logout"
             onClick={() => {
               setLogin(false);
               Cookies.remove("token");
+              navigate("/");
             }}
           >
-            Se deconnecter
+            Logout
           </button>
         ) : (
           <>
@@ -44,19 +64,6 @@ const Header = ({
           </>
         )}
       </div>
-      <nav>
-        <ul>
-          <li>
-            <Link to="/characters">Characters</Link>
-          </li>
-          <li>
-            <Link to="/comics">Comics</Link>
-          </li>
-          <li>
-            <Link to="/favorites">Favorites</Link>
-          </li>
-        </ul>
-      </nav>
     </header>
   );
 };
