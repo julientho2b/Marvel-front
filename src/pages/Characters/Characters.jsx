@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import Pagination from "../../components/Pagination/Pagination";
 import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
+import Loader from "../../components/Loader/Loader";
 
 const Characters = ({
   findCharacters,
@@ -32,8 +33,24 @@ const Characters = ({
     fetchData();
   }, [charactersPage, findCharacters]);
 
+  const handleFavorite = async (element) => {
+    try {
+      const response = await axios.post(
+        `http://localhost:3000/user/favorites/character`,
+        { id: element._id },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
   return isLoading ? (
-    <p>Chargement...</p>
+    <Loader />
   ) : (
     <main>
       <section className="wrapper">
@@ -83,8 +100,12 @@ const Characters = ({
                     />
                   )}
                 </div>
-                <h2>{element.name}</h2>
-                <p className="description">{element.description}</p>
+                <div className="title-display">
+                  <h2>{element.name}</h2>
+                  {element.description && (
+                    <p className="description">{element.description}</p>
+                  )}
+                </div>
               </article>
             );
           })}

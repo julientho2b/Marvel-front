@@ -28,17 +28,6 @@
   font-family: "Roboto", sans-serif;
 }
 
-.comics .description {
-  padding: 0 14px 14px;
-  overflow-y: auto;
-  flex: 1;
-  scrollbar-width: none;
-}
-
-.comics .description::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
-}
-
 .comics-container {
   display: flex;
   flex-wrap: wrap;
@@ -51,4 +40,35 @@
   border: 1px solid #e62429;
   box-shadow: 0 4px 15px rgba(230, 36, 41, 0.18);
   transform: translateY(-3px);
+}
+
+.comics-display {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.comics-display h2 {
+  padding: 14px 14px 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.comics-display .description {
+  padding: 10px 14px 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d0d0d8;
+}
+
+.comics-display .description::-webkit-scrollbar {
+  display: none;
 }

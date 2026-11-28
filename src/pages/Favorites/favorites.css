@@ -55,3 +55,27 @@
   padding: 10px 12px;
   font-size: 18px;
 }
+
+.favorites-comics {
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  width: calc((100% - 60px) / 5);
+  color: white;
+  background-color: #1b1b23;
+  border: 1px solid #292933;
+  border-radius: 20px 20px 8px 8px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.favorites-comics p {
+  padding: 10px;
+}
+
+.fav-title {
+  font-size: 30px;
+  margin-bottom: 20px;
+}

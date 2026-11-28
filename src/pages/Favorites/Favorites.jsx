@@ -14,7 +14,7 @@ const Favorites = ({
 
         {favoriteCharacter.length > 0 && (
           <div className="favorites-display">
-            <h2>Characaters</h2>
+            <h2 className="fav-title">Characters</h2>
             <div className="favorites">
               {favoriteCharacter.map((element) => {
                 return (
@@ -46,11 +46,11 @@ const Favorites = ({
         )}
         {favoriteComics.length > 0 && (
           <div className="favorites-display">
-            <h2>Comics</h2>
+            <h2 className="fav-title">Comics</h2>
             <div className="favorites">
               {favoriteComics.map((element) => {
                 return (
-                  <article key={element._id} className="favorites-characters">
+                  <article key={element._id} className="favorites-comics">
                     <img
                       className="favorites-img"
                       src={`${element.thumbnail.path}.${element.thumbnail.extension}`}

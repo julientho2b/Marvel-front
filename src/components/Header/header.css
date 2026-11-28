@@ -12,6 +12,27 @@ header {
   margin: 0 auto;
 }
 
+.login-signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.login-signup button {
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  font-family: "Bangers", cursive;
+  font-size: 20px;
+}
+
+.login-signup .logout {
+  color: red;
+}
+
 nav {
   justify-content: center;
 }

@@ -2,6 +2,7 @@ import "../ComicsByCharacters/comics-by-characters.css";
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import Loader from "../../components/Loader/Loader";
 const ComicsByCharacters = () => {
   const params = useParams();
   const [data, setData] = useState(null);
@@ -25,7 +26,7 @@ const ComicsByCharacters = () => {
   }, [params.id]);
 
   return isLoading ? (
-    <p>Chargement...</p>
+    <Loader />
   ) : (
     <main>
       <section className="wrapper">

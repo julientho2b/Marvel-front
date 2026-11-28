@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Pagination from "../../components/Pagination/Pagination";
 import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
+import Loader from "../../components/Loader/Loader";
 
 const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
   const [data, setData] = useState(null);
@@ -27,7 +28,7 @@ const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
   }, [comicsPage, findComics]);
 
   return isLoading ? (
-    <p>Chargement....</p>
+    <Loader />
   ) : (
     <main>
       <section className="wrapper">
@@ -44,9 +45,12 @@ const Comics = ({ findComics, favoriteComics, setFavoriteComics }) => {
                   src={`${element.thumbnail.path}.${element.thumbnail.extension}`}
                   alt={element.name}
                 />
-
-                <h2>{element.title}</h2>
-                <p className="description">{element.description}</p>
+                <div className="comics-display">
+                  <h2>{element.title}</h2>
+                  {element.description && (
+                    <p className="description">{element.description}</p>
+                  )}
+                </div>
                 <div>
                   {isLiked ? (
                     <FaHeart
