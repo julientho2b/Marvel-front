@@ -16,11 +16,14 @@ const Signup = ({ setLogin }) => {
 
   const handleSubmit = async () => {
     try {
-      const response = await axios.post("http://localhost:3000/user/signup", {
-        username: username,
-        email: email,
-        password: password,
-      });
+      const response = await axios.post(
+        "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/signup",
+        {
+          username: username,
+          email: email,
+          password: password,
+        },
+      );
 
       console.log(response.data);
 
