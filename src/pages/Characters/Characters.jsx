@@ -7,6 +7,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import Loader from "../../components/Loader/Loader";
 import Cookies from "js-cookie";
+import { useNavigate } from "react-router-dom";
 
 const Characters = ({
   findCharacters,
@@ -18,6 +19,7 @@ const Characters = ({
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [charactersPage, setCharactersPage] = useState(1);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -39,7 +41,6 @@ const Characters = ({
   const addFavorite = async (element) => {
     if (!Cookies.get("token")) {
       setShowMessage(true);
-      setTimeout(() => setShowMessage(false), 3000);
       return;
     }
     try {
@@ -76,8 +77,25 @@ const Characters = ({
   ) : (
     <main>
       {showMessage && (
-        <div className="login-message">
-          You must be logged in to add favorites
+        <div className="login-overlay">
+          <div className="login-message">
+            <h2>Wait hero ! You have to be logged in to add favorites</h2>
+            <button
+              onClick={() => {
+                setShowMessage(false);
+                navigate("/login");
+              }}
+            >
+              Login
+            </button>
+            <button
+              onClick={() => {
+                setShowMessage(false);
+              }}
+            >
+              Close
+            </button>
+          </div>
         </div>
       )}
       <section className="wrapper">
