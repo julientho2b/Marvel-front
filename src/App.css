@@ -156,3 +156,31 @@ p {
     transform: scale(1);
   }
 }
+
+@media screen and (max-width: 1500px) {
+  .header-container {
+    width: 70%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .header-container nav ul {
+    gap: 15px;
+  }
+
+  header > img {
+    width: 80px;
+  }
+
+  .login-signup {
+    gap: 10px;
+  }
+}
+
+.wrapper {
+  width: 70%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
