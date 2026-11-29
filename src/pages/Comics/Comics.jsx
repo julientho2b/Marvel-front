@@ -24,7 +24,7 @@ const Comics = ({
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/comics?page=${comicsPage}&title=${findComics}`,
+          `https://site--marvel-back--k9z7l7lvnzcp.code.run/comics?page=${comicsPage}&title=${findComics}`,
         );
         setData(response.data);
       } catch (error) {
@@ -44,7 +44,7 @@ const Comics = ({
     }
     try {
       const response = await axios.post(
-        "http://localhost:3000/user/favorites/comic",
+        "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/comic",
         { _id: element._id },
         {
           headers: {
@@ -62,7 +62,7 @@ const Comics = ({
   const removeFavorite = async (element) => {
     try {
       const response = await axios.delete(
-        `http://localhost:3000/user/favorites/comic/${element._id}`,
+        `https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/comic/${element._id}`,
         { headers: { Authorization: `Bearer ${Cookies.get("token")}` } },
       );
       setFavoriteComics(response.data);

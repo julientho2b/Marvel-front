@@ -17,7 +17,7 @@ const Favorites = ({
     const fetchFavorites = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3000/user/favorites",
+          "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites",
           {
             headers: { Authorization: `Bearer ${Cookies.get("token")}` },
           },
@@ -27,12 +27,16 @@ const Favorites = ({
 
         const charactersResponses = await Promise.all(
           favoriteCharacters.map((id) =>
-            axios.get(`http://localhost:3000/character/${id}`),
+            axios.get(
+              `https://site--marvel-back--k9z7l7lvnzcp.code.run/character/${id}`,
+            ),
           ),
         );
         const comicsResponses = await Promise.all(
           favoriteComics.map((id) =>
-            axios.get(`http://localhost:3000/comic/${id}`),
+            axios.get(
+              `https://site--marvel-back--k9z7l7lvnzcp.code.run/comic/${id}`,
+            ),
           ),
         );
 
@@ -49,7 +53,7 @@ const Favorites = ({
   const removeCharacter = async (id) => {
     try {
       await axios.delete(
-        `http://localhost:3000/user/favorites/character/${id}`,
+        `https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/character/${id}`,
         {
           headers: { Authorization: `Bearer ${Cookies.get("token")}` },
         },
@@ -62,9 +66,12 @@ const Favorites = ({
 
   const removeComic = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/user/favorites/comic/${id}`, {
-        headers: { Authorization: `Bearer ${Cookies.get("token")}` },
-      });
+      await axios.delete(
+        `https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/comic/${id}`,
+        {
+          headers: { Authorization: `Bearer ${Cookies.get("token")}` },
+        },
+      );
       setFavoriteComics(favoriteComics.filter((fav) => fav !== id));
     } catch (error) {
       console.log(error.message);

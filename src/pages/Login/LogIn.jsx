@@ -14,10 +14,13 @@ const Login = ({ setLogin }) => {
 
   const handleSubmit = async () => {
     try {
-      const response = await axios.post("http://localhost:3000/user/login", {
-        email: email,
-        password: password,
-      });
+      const response = await axios.post(
+        "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/login",
+        {
+          email: email,
+          password: password,
+        },
+      );
 
       console.log(response.data);
       Cookies.set("token", response.data.token);

@@ -12,7 +12,7 @@ const ComicsByCharacters = () => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/comics/${params.id}`,
+          `https://site--marvel-back--k9z7l7lvnzcp.code.run/comics/${params.id}`,
         );
 
         setData(response.data);

@@ -33,7 +33,7 @@ function App() {
         if (!token) return;
 
         const response = await axios.get(
-          "http://localhost:3000/user/favorites",
+          "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites",
           {
             headers: { Authorization: `Bearer ${token}` },
           },

@@ -25,7 +25,7 @@ const Characters = ({
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/characters?page=${charactersPage}&name=${findCharacters}`,
+          `https://site--marvel-back--k9z7l7lvnzcp.code.run/characters?page=${charactersPage}&name=${findCharacters}`,
         );
 
         setData(response.data);
@@ -45,7 +45,7 @@ const Characters = ({
     }
     try {
       const response = await axios.post(
-        "http://localhost:3000/user/favorites/character",
+        "https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/character",
         { _id: element._id },
         {
           headers: {
@@ -63,7 +63,7 @@ const Characters = ({
   const removeFavorite = async (element) => {
     try {
       const response = await axios.delete(
-        `http://localhost:3000/user/favorites/character/${element._id}`,
+        `https://site--marvel-back--k9z7l7lvnzcp.code.run/user/favorites/character/${element._id}`,
         { headers: { Authorization: `Bearer ${Cookies.get("token")}` } },
       );
       setFavoriteCharacter(response.data);
